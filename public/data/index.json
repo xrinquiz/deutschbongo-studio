@@ -1,0 +1,461 @@
+{
+ "levels": {
+  "A1": [
+   {
+    "day": 1,
+    "chapter": "Kapitel 1: Guten Tag!",
+    "count": 66
+   },
+   {
+    "day": 2,
+    "chapter": "Kapitel 1: Guten Tag!",
+    "count": 66
+   },
+   {
+    "day": 3,
+    "chapter": "Kapitel 1: Guten Tag!",
+    "count": 66
+   },
+   {
+    "day": 4,
+    "chapter": "Kapitel 1: Guten Tag!",
+    "count": 66
+   },
+   {
+    "day": 5,
+    "chapter": "Kapitel 2: Freunde, Kollegen und ich",
+    "count": 66
+   },
+   {
+    "day": 6,
+    "chapter": "Kapitel 2: Freunde, Kollegen und ich",
+    "count": 66
+   },
+   {
+    "day": 7,
+    "chapter": "Kapitel 2: Freunde, Kollegen und ich",
+    "count": 66
+   },
+   {
+    "day": 8,
+    "chapter": "Kapitel 3: In Hamburg",
+    "count": 66
+   },
+   {
+    "day": 9,
+    "chapter": "Kapitel 3: In Hamburg",
+    "count": 66
+   },
+   {
+    "day": 10,
+    "chapter": "Kapitel 3: In Hamburg",
+    "count": 66
+   },
+   {
+    "day": 11,
+    "chapter": "Kapitel 4: Guten Appetit!",
+    "count": 66
+   },
+   {
+    "day": 12,
+    "chapter": "Kapitel 4: Guten Appetit!",
+    "count": 66
+   },
+   {
+    "day": 13,
+    "chapter": "Kapitel 4: Guten Appetit!",
+    "count": 66
+   },
+   {
+    "day": 14,
+    "chapter": "Kapitel 5: Alltag und Familie",
+    "count": 66
+   },
+   {
+    "day": 15,
+    "chapter": "Kapitel 5: Alltag und Familie",
+    "count": 66
+   },
+   {
+    "day": 16,
+    "chapter": "Kapitel 6: Zeit mit Freunden",
+    "count": 66
+   },
+   {
+    "day": 17,
+    "chapter": "Kapitel 6: Zeit mit Freunden",
+    "count": 66
+   },
+   {
+    "day": 18,
+    "chapter": "Kapitel 7: Arbeitsalltag",
+    "count": 66
+   },
+   {
+    "day": 19,
+    "chapter": "Kapitel 7: Arbeitsalltag",
+    "count": 66
+   },
+   {
+    "day": 20,
+    "chapter": "Kapitel 8: Fit und gesund",
+    "count": 66
+   },
+   {
+    "day": 21,
+    "chapter": "Kapitel 8: Fit und gesund",
+    "count": 66
+   },
+   {
+    "day": 22,
+    "chapter": "Kapitel 8: Fit und gesund",
+    "count": 66
+   },
+   {
+    "day": 23,
+    "chapter": "Kapitel 9: Meine Wohnung",
+    "count": 66
+   },
+   {
+    "day": 24,
+    "chapter": "Kapitel 9: Meine Wohnung",
+    "count": 66
+   },
+   {
+    "day": 25,
+    "chapter": "Kapitel 10: Studium und Beruf",
+    "count": 66
+   },
+   {
+    "day": 26,
+    "chapter": "Kapitel 10: Studium und Beruf",
+    "count": 66
+   },
+   {
+    "day": 27,
+    "chapter": "Kapitel 11: Die Jacke gefällt mir!",
+    "count": 65
+   },
+   {
+    "day": 28,
+    "chapter": "Kapitel 11: Die Jacke gefällt mir!",
+    "count": 65
+   },
+   {
+    "day": 29,
+    "chapter": "Kapitel 12: Ab in den Urlaub!",
+    "count": 65
+   },
+   {
+    "day": 30,
+    "chapter": "Kapitel 12: Ab in den Urlaub!",
+    "count": 65
+   }
+  ],
+  "A2": [
+   {
+    "day": 1,
+    "chapter": "Kapitel 1: Und was machst du?",
+    "count": 50
+   },
+   {
+    "day": 2,
+    "chapter": "Kapitel 1: Und was machst du?",
+    "count": 50
+   },
+   {
+    "day": 3,
+    "chapter": "Kapitel 2: Nach der Schulzeit",
+    "count": 50
+   },
+   {
+    "day": 4,
+    "chapter": "Kapitel 2: Nach der Schulzeit",
+    "count": 50
+   },
+   {
+    "day": 5,
+    "chapter": "Kapitel 2: Nach der Schulzeit",
+    "count": 50
+   },
+   {
+    "day": 6,
+    "chapter": "Kapitel 3: Immer online?",
+    "count": 50
+   },
+   {
+    "day": 7,
+    "chapter": "Kapitel 3: Immer online?",
+    "count": 50
+   },
+   {
+    "day": 8,
+    "chapter": "Kapitel 4: Große und kleine Gefühle",
+    "count": 50
+   },
+   {
+    "day": 9,
+    "chapter": "Kapitel 4: Große und kleine Gefühle",
+    "count": 50
+   },
+   {
+    "day": 10,
+    "chapter": "Kapitel 4: Große und kleine Gefühle",
+    "count": 50
+   },
+   {
+    "day": 11,
+    "chapter": "Kapitel 5: Leben in der Stadt",
+    "count": 50
+   },
+   {
+    "day": 12,
+    "chapter": "Kapitel 5: Leben in der Stadt",
+    "count": 50
+   },
+   {
+    "day": 13,
+    "chapter": "Kapitel 6: Arbeitswelten",
+    "count": 50
+   },
+   {
+    "day": 14,
+    "chapter": "Kapitel 6: Arbeitswelten",
+    "count": 50
+   },
+   {
+    "day": 15,
+    "chapter": "Kapitel 6: Arbeitswelten",
+    "count": 50
+   },
+   {
+    "day": 16,
+    "chapter": "Kapitel 7: Ganz schön mobil",
+    "count": 50
+   },
+   {
+    "day": 17,
+    "chapter": "Kapitel 7: Ganz schön mobil",
+    "count": 50
+   },
+   {
+    "day": 18,
+    "chapter": "Kapitel 8: Gelernt ist gelernt!",
+    "count": 50
+   },
+   {
+    "day": 19,
+    "chapter": "Kapitel 8: Gelernt ist gelernt!",
+    "count": 50
+   },
+   {
+    "day": 20,
+    "chapter": "Kapitel 8: Gelernt ist gelernt!",
+    "count": 50
+   },
+   {
+    "day": 21,
+    "chapter": "Kapitel 8: Gelernt ist gelernt!",
+    "count": 50
+   },
+   {
+    "day": 22,
+    "chapter": "Kapitel 9: Sportlich, sportlich",
+    "count": 50
+   },
+   {
+    "day": 23,
+    "chapter": "Kapitel 9: Sportlich, sportlich",
+    "count": 50
+   },
+   {
+    "day": 24,
+    "chapter": "Kapitel 10: Zusammen leben",
+    "count": 50
+   },
+   {
+    "day": 25,
+    "chapter": "Kapitel 10: Zusammen leben",
+    "count": 50
+   },
+   {
+    "day": 26,
+    "chapter": "Kapitel 10: Zusammen leben",
+    "count": 50
+   },
+   {
+    "day": 27,
+    "chapter": "Kapitel 11: Wie die Zeit vergeht!",
+    "count": 50
+   },
+   {
+    "day": 28,
+    "chapter": "Kapitel 12: Gute Unterhaltung!",
+    "count": 50
+   },
+   {
+    "day": 29,
+    "chapter": "Kapitel 12: Gute Unterhaltung!",
+    "count": 50
+   },
+   {
+    "day": 30,
+    "chapter": "Kapitel 12: Gute Unterhaltung!",
+    "count": 32
+   }
+  ],
+  "B1": [
+   {
+    "day": 1,
+    "chapter": "Kapitel 1: Gute Reise!",
+    "count": 67
+   },
+   {
+    "day": 2,
+    "chapter": "Kapitel 1: Gute Reise!",
+    "count": 67
+   },
+   {
+    "day": 3,
+    "chapter": "Kapitel 2: Das ist ja praktisch!",
+    "count": 67
+   },
+   {
+    "day": 4,
+    "chapter": "Kapitel 2: Das ist ja praktisch!",
+    "count": 67
+   },
+   {
+    "day": 5,
+    "chapter": "Kapitel 2: Das ist ja praktisch!",
+    "count": 67
+   },
+   {
+    "day": 6,
+    "chapter": "Kapitel 3: Veränderungen",
+    "count": 67
+   },
+   {
+    "day": 7,
+    "chapter": "Kapitel 3: Veränderungen",
+    "count": 67
+   },
+   {
+    "day": 8,
+    "chapter": "Kapitel 3: Veränderungen",
+    "count": 67
+   },
+   {
+    "day": 9,
+    "chapter": "Kapitel 4: Arbeitswelt",
+    "count": 67
+   },
+   {
+    "day": 10,
+    "chapter": "Kapitel 4: Arbeitswelt",
+    "count": 67
+   },
+   {
+    "day": 11,
+    "chapter": "Kapitel 5: Umweltfreundlich?",
+    "count": 67
+   },
+   {
+    "day": 12,
+    "chapter": "Kapitel 5: Umweltfreundlich?",
+    "count": 67
+   },
+   {
+    "day": 13,
+    "chapter": "Kapitel 5: Umweltfreundlich?",
+    "count": 67
+   },
+   {
+    "day": 14,
+    "chapter": "Kapitel 5: Umweltfreundlich?",
+    "count": 67
+   },
+   {
+    "day": 15,
+    "chapter": "Kapitel 6: Blick nach vorn",
+    "count": 67
+   },
+   {
+    "day": 16,
+    "chapter": "Kapitel 6: Blick nach vorn",
+    "count": 67
+   },
+   {
+    "day": 17,
+    "chapter": "Kapitel 7: Zwischenmenschliches",
+    "count": 67
+   },
+   {
+    "day": 18,
+    "chapter": "Kapitel 7: Zwischenmenschliches",
+    "count": 67
+   },
+   {
+    "day": 19,
+    "chapter": "Kapitel 8: Rund um Körper und Geist",
+    "count": 67
+   },
+   {
+    "day": 20,
+    "chapter": "Kapitel 8: Rund um Körper und Geist",
+    "count": 67
+   },
+   {
+    "day": 21,
+    "chapter": "Kapitel 8: Rund um Körper und Geist",
+    "count": 67
+   },
+   {
+    "day": 22,
+    "chapter": "Kapitel 9: Kunststücke",
+    "count": 67
+   },
+   {
+    "day": 23,
+    "chapter": "Kapitel 9: Kunststücke",
+    "count": 67
+   },
+   {
+    "day": 24,
+    "chapter": "Kapitel 9: Kunststücke",
+    "count": 67
+   },
+   {
+    "day": 25,
+    "chapter": "Kapitel 10: Miteinander",
+    "count": 67
+   },
+   {
+    "day": 26,
+    "chapter": "Kapitel 10: Miteinander",
+    "count": 67
+   },
+   {
+    "day": 27,
+    "chapter": "Kapitel 10: Miteinander",
+    "count": 67
+   },
+   {
+    "day": 28,
+    "chapter": "Kapitel 11: Stadt, Land, Fluss",
+    "count": 66
+   },
+   {
+    "day": 29,
+    "chapter": "Kapitel 12: Geld regiert die Welt?",
+    "count": 66
+   },
+   {
+    "day": 30,
+    "chapter": "Kapitel 12: Geld regiert die Welt?",
+    "count": 66
+   }
+  ]
+ },
+ "totalWords": 5465
+}

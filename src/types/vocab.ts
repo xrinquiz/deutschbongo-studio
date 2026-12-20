@@ -1,0 +1,71 @@
+export type Level = 'A1' | 'A2' | 'B1';
+export type SentenceLevel = 'A1' | 'A2' | 'B1' | 'B2';
+export type StudyMode = 'study' | 'flashcards' | 'speaking' | 'progress';
+
+export interface VocabSentence {
+  level: SentenceLevel;
+  source: 'pdf' | 'study';
+  de: string;
+  en: string;
+  bn: string;
+}
+
+export interface VocabUsage {
+  situationBn: string;
+  memoryTipBn: string;
+  speakingPrompt: string;
+}
+
+export interface VocabWord {
+  id: string;
+  level: Level;
+  day: number;
+  num: number;
+  word: string;
+  bare: string;
+  article: 'der' | 'die' | 'das' | '';
+  pos: 'noun' | 'verb' | 'adj' | 'phrase';
+  plural: string;
+  conj: string;
+  en: string;
+  bn: string;
+  image: string;
+  sentences: VocabSentence[];
+  usage: VocabUsage;
+}
+
+export interface DayData {
+  level: Level;
+  day: number;
+  chapter: string;
+  count: number;
+  words: VocabWord[];
+}
+
+export interface DayMeta {
+  day: number;
+  chapter: string;
+  count: number;
+}
+
+export interface IndexMeta {
+  levels: Record<Level, DayMeta[]>;
+  totalWords: number;
+}
+
+export interface SearchEntry {
+  id: string;
+  l: Level;
+  d: number;
+  w: string;
+  e: string;
+  b: string;
+}
+
+export interface UserProgress {
+  mastered: Record<string, boolean>;
+  review: Record<string, boolean>;
+  notes: Record<string, string>;
+  streakDays: number;
+  lastStudyDate: string;
+}
