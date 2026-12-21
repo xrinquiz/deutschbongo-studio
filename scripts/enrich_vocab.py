@@ -362,6 +362,7 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
         inf = gram["inf"]
         zu_inf = make_zu_infinitive(gram)
         bn_inf = bn_infinitive(bn_meaning)
+        en_verb = en_short[3:].strip() if en_short.lower().startswith("to ") else en_short
         trans_kw = ["throw", "keep", "decorate", "solve", "take", "buy", "make", "eat", "drink", "read", "write", "learn", "find", "open", "close", "use", "apply", "bring", "call", "ask", "explain", "describe", "check", "choose", "clean", "pay", "change", "start", "stop", "wear", "wash", "cook", "order", "book", "shoot", "build", "repair", "save", "send", "show", "visit", "watch", "hear", "see", "need", "love", "like", "know", "understand", "forget", "remember", "repeat", "sign", "free", "clear", "switch off", "turn off", "write additionally", "undertake", "do something"]
         impersonal_kw = ["seem", "appear", "happen", "occur", "cost", "last", "belong", "fit", "suit", "taste", "smell", "mean", "exist", "weigh", "matter", "function", "work out"]
         en_low = en_meaning.lower()
@@ -370,65 +371,65 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
         if gram["is_reflexive"]:
             generated["A1"] = {
                 "de": f"Wir wollen uns {inf}.",
-                "en": f"We want to {en_short}.",
+                "en": f"We want to {en_verb}.",
                 "bn": f"আমরা {bn_inf} চাই।",
             }
             generated["A2"] = {
                 "de": f"Wenn ich Zeit habe, kann ich mich in Ruhe {inf}.",
-                "en": f"When I have time, I can {en_short} in peace.",
+                "en": f"When I have time, I can {en_verb} in peace.",
                 "bn": f"আমার সময় থাকলে আমি শান্তভাবে {bn_inf} পারি।",
             }
             generated["B2"] = {
                 "de": f"In solchen Situationen hilft es weiter, sich bewusst {zu_inf}, bevor man eine Entscheidung trifft.",
-                "en": f"In such situations it helps to consciously {en_short} before making a decision.",
+                "en": f"In such situations it helps to consciously {en_verb} before making a decision.",
                 "bn": f"এ ধরনের পরিস্থিতিতে কোনো সিদ্ধান্ত নেওয়ার আগে সচেতনভাবে {bn_meaning} অনেক কাজে আসে।",
             }
         elif is_trans:
             generated["A1"] = {
                 "de": f"Ich möchte das {inf}.",
-                "en": f"I would like to {en_short} that.",
+                "en": f"I would like to {en_verb} that.",
                 "bn": f"আমি এটি {bn_inf} চাই।",
             }
             generated["A2"] = {
                 "de": f"Wir bleiben noch hier, weil wir das heute zusammen {inf} wollen.",
-                "en": f"We are still staying here because we want to {en_short} together today.",
+                "en": f"We are still staying here because we want to {en_verb} together today.",
                 "bn": f"আমরা এখনো এখানে আছি কারণ আজ একসাথে আমরা এটি {bn_inf} চাই।",
             }
             generated["B2"] = {
                 "de": f"Je nach Situation kann es sinnvoll sein, gezielt {zu_inf}, statt abzuwarten.",
-                "en": f"Depending on the situation, it can make sense to purposefully {en_short} instead of waiting.",
+                "en": f"Depending on the situation, it can make sense to purposefully {en_verb} instead of waiting.",
                 "bn": f"পরিস্থিতি অনুযায়ী অপেক্ষা না করে সচেতনভাবে {bn_meaning} বেশ কার্যকর হতে পারে।",
             }
         elif is_imp:
             generated["A1"] = {
                 "de": f"Das kann {inf}.",
-                "en": f"That can {en_short}.",
+                "en": f"That can {en_verb}.",
                 "bn": f"এটি {bn_inf} পারে।",
             }
             generated["A2"] = {
                 "de": f"Manchmal weiß man nicht genau, warum so etwas {inf} kann.",
-                "en": f"Sometimes you don't know exactly why something like that can {en_short}.",
+                "en": f"Sometimes you don't know exactly why something like that can {en_verb}.",
                 "bn": f"মাঝে মাঝে বোঝা যায় না কেন এমনটা {bn_inf} পারে।",
             }
             generated["B2"] = {
                 "de": f"Je nach Situation kann es vorkommen, dass ein Eindruck völlig anders als erwartet {inf} kann.",
-                "en": f"Depending on the situation, it may happen that things {en_short} differently than expected.",
+                "en": f"Depending on the situation, it may happen that things {en_verb} differently than expected.",
                 "bn": f"পরিস্থিতি ভেদে প্রত্যাশার চেয়ে ভিন্নভাবে এটি {bn_inf} পারে।",
             }
         else:
             generated["A1"] = {
                 "de": f"Wir können jetzt {inf}.",
-                "en": f"We can {en_short} now.",
+                "en": f"We can {en_verb} now.",
                 "bn": f"আমরা এখন {bn_inf} পারি।",
             }
             generated["A2"] = {
                 "de": f"Am Wochenende haben wir viel Zeit, also können wir einfach {inf}.",
-                "en": f"On the weekend we have a lot of time, so we can simply {en_short}.",
+                "en": f"On the weekend we have a lot of time, so we can simply {en_verb}.",
                 "bn": f"সপ্তাহান্তে আমাদের অনেক সময় আছে, তাই আমরা সহজেই {bn_inf} পারি।",
             }
             generated["B2"] = {
                 "de": f"Je nach Situation kann es sinnvoll sein, rechtzeitig {zu_inf}, statt abzuwarten.",
-                "en": f"Depending on the situation, it can make sense to {en_meaning} in good time instead of waiting.",
+                "en": f"Depending on the situation, it can make sense to {en_verb} in good time instead of waiting.",
                 "bn": f"পরিস্থিতি অনুযায়ী অপেক্ষা না করে সময়মতো {bn_meaning} বেশ কার্যকর হতে পারে।",
             }
 
