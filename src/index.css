@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 @layer base {
+  html, body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  }
+  button, a, select {
+    touch-action: manipulation;
   }
   .font-mono-code {
     font-family: 'JetBrains Mono', monospace;
@@ -10,6 +17,14 @@
   .font-bn {
     font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* 3D Flashcard Flip */

@@ -113,15 +113,15 @@ export const Navbar: React.FC<NavbarProps> = ({
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-6">
           {/* Top Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 py-2.5 sm:py-3">
             {/* Brand */}
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 via-rose-500 to-indigo-600 text-white shadow-md shadow-rose-500/20">
-                <span className="text-lg font-extrabold tracking-tight">DB</span>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 via-rose-500 to-indigo-600 text-white shadow-md shadow-rose-500/20">
+                <span className="text-base sm:text-lg font-extrabold tracking-tight">DB</span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h1 className="text-base sm:text-lg font-extrabold tracking-tight">
+                  <h1 className="truncate text-sm sm:text-lg font-extrabold tracking-tight">
                     DeutschBongo <span className="text-amber-500">Studio</span>
                   </h1>
                   <span
@@ -132,17 +132,81 @@ export const Navbar: React.FC<NavbarProps> = ({
                     Netzwerk neu A1–B1
                   </span>
                 </div>
-                <p className={`text-xs ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+                <p className={`hidden sm:block text-xs ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
                   Visual Vocabulary • A1/A2/B2 Sentences • Solo Flashcards
                 </p>
               </div>
             </div>
 
+            {/* Right Utility Actions (placed above level/day on narrow mobile, right-aligned on desktop) */}
+            <div className="flex items-center gap-1.5 sm:gap-2 lg:order-3">
+              <button
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search words"
+                className={`flex items-center gap-1.5 rounded-xl border px-2.5 sm:px-3 py-1.5 min-h-[36px] text-xs font-semibold transition cursor-pointer ${
+                  darkMode
+                    ? 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-600'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                }`}
+              >
+                <Search className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">শব্দ খুঁজুন</span>
+                <kbd
+                  className={`hidden md:inline rounded px-1.5 py-0.5 text-[10px] ${
+                    darkMode ? 'bg-slate-700 text-slate-300' : 'bg-slate-100 text-slate-500'
+                  }`}
+                >
+                  Ctrl+K
+                </kbd>
+              </button>
+
+              <div
+                title="Study Streak & Mastered Words"
+                className={`hidden xl:flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-bold ${
+                  darkMode ? 'bg-amber-500/10 text-amber-400' : 'bg-amber-50 text-amber-700'
+                }`}
+              >
+                <Flame className="h-3.5 w-3.5 fill-current" />
+                <span>{streakDays}d</span>
+                <span className="opacity-40">|</span>
+                <span>
+                  {totalMastered}/{totalWords || 5465}
+                </span>
+              </div>
+
+              <button
+                onClick={onOpenSettings}
+                title="AI Tutor & Settings"
+                className={`flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 min-h-[36px] text-xs font-semibold transition cursor-pointer ${
+                  hasGeminiKey
+                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-500'
+                    : darkMode
+                    ? 'border-slate-700 bg-slate-800 text-slate-300 hover:text-white'
+                    : 'border-slate-200 bg-white text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">AI Tutor</span>
+              </button>
+
+              <button
+                onClick={onToggleDark}
+                aria-label="Toggle Dark Mode"
+                className={`rounded-xl border p-2 min-h-[36px] min-w-[36px] flex items-center justify-center transition cursor-pointer ${
+                  darkMode
+                    ? 'border-slate-700 bg-slate-800 text-amber-400 hover:bg-slate-700'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+            </div>
+
             {/* Level + Day Selector */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full lg:w-auto lg:order-2 items-center gap-2 min-w-0">
               {/* Level Pill */}
               <div
-                className={`inline-flex rounded-xl p-1 ${
+                className={`inline-flex shrink-0 rounded-xl p-1 ${
                   darkMode ? 'bg-slate-800' : 'bg-slate-100'
                 }`}
               >
@@ -152,7 +216,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <button
                       key={lvl}
                       onClick={() => onSelectLevel(lvl)}
-                      className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                      className={`rounded-lg px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                         active
                           ? 'bg-indigo-600 text-white shadow-sm'
                           : darkMode
@@ -168,7 +232,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* Day Prev / Dropdown / Next */}
               <div
-                className={`flex items-center rounded-xl border ${
+                className={`flex flex-1 min-w-0 items-center rounded-xl border ${
                   darkMode ? 'border-slate-700 bg-slate-800/80' : 'border-slate-200 bg-slate-50'
                 }`}
               >
@@ -176,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => day > 1 && onSelectDay(day - 1)}
                   disabled={day <= 1}
                   title="Previous Day"
-                  className="p-2 disabled:opacity-30 hover:text-indigo-500 cursor-pointer disabled:cursor-not-allowed"
+                  className="shrink-0 p-2 disabled:opacity-30 hover:text-indigo-500 cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -184,7 +248,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   value={day}
                   onChange={(e) => onSelectDay(Number(e.target.value))}
                   aria-label="Select Day"
-                  className={`bg-transparent py-1.5 pr-2 text-xs sm:text-sm font-bold outline-none cursor-pointer ${
+                  className={`w-full min-w-0 lg:max-w-[260px] truncate bg-transparent py-1.5 pr-1 text-xs sm:text-sm font-bold outline-none cursor-pointer ${
                     darkMode ? 'text-white' : 'text-slate-800'
                   }`}
                 >
@@ -209,79 +273,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => day < 30 && onSelectDay(day + 1)}
                   disabled={day >= 30}
                   title="Next Day"
-                  className="p-2 disabled:opacity-30 hover:text-indigo-500 cursor-pointer disabled:cursor-not-allowed"
+                  className="shrink-0 p-2 disabled:opacity-30 hover:text-indigo-500 cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
-
-            {/* Right Utility Actions */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setSearchOpen(true)}
-                className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                  darkMode
-                    ? 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-600'
-                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
-                }`}
-              >
-                <Search className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">শব্দ খুঁজুন</span>
-                <kbd
-                  className={`hidden md:inline rounded px-1.5 py-0.5 text-[10px] ${
-                    darkMode ? 'bg-slate-700 text-slate-300' : 'bg-slate-100 text-slate-500'
-                  }`}
-                >
-                  Ctrl+K
-                </kbd>
-              </button>
-
-              <div
-                title="Study Streak & Mastered Words"
-                className={`hidden lg:flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-bold ${
-                  darkMode ? 'bg-amber-500/10 text-amber-400' : 'bg-amber-50 text-amber-700'
-                }`}
-              >
-                <Flame className="h-3.5 w-3.5 fill-current" />
-                <span>{streakDays}d</span>
-                <span className="opacity-40">|</span>
-                <span>
-                  {totalMastered}/{totalWords || 5465}
-                </span>
-              </div>
-
-              <button
-                onClick={onOpenSettings}
-                title="AI Tutor & Settings"
-                className={`flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                  hasGeminiKey
-                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-500'
-                    : darkMode
-                    ? 'border-slate-700 bg-slate-800 text-slate-300 hover:text-white'
-                    : 'border-slate-200 bg-white text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">AI Tutor</span>
-              </button>
-
-              <button
-                onClick={onToggleDark}
-                aria-label="Toggle Dark Mode"
-                className={`rounded-xl border p-2 transition cursor-pointer ${
-                  darkMode
-                    ? 'border-slate-700 bg-slate-800 text-amber-400 hover:bg-slate-700'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
-                }`}
-              >
-                {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </button>
-            </div>
           </div>
 
           {/* Mode Tabs Row */}
-          <nav className="-mb-px flex gap-1 overflow-x-auto pb-0">
+          <nav className="no-scrollbar -mb-px flex gap-1 overflow-x-auto pb-0">
             {(
               [
                 { id: 'study', label: 'ভোকাবুলারি ও বাক্য', sub: 'Study Deck', icon: BookOpen },

@@ -261,14 +261,14 @@ export const SpeakingLab: React.FC<SpeakingLabProps> = ({
 
       {/* TAB 1: Sentence Building Quiz */}
       {subTab === 'quiz' && (
-        <div className={`rounded-3xl border p-6 sm:p-8 ${surface}`}>
+        <div className={`rounded-3xl border p-4 sm:p-8 ${surface}`}>
           {!qItem ? (
             <p className="py-8 text-center text-sm text-slate-400">
               এই লেভেল ফিল্টারে পর্যাপ্ত কুইজ বাক্য নেই — অন্য লেভেল বা Mix নির্বাচন করুন।
             </p>
           ) : (
             <>
-              <div className="flex items-center justify-between text-xs font-bold">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                 <span className="rounded-full bg-indigo-500/15 px-3 py-1 text-indigo-500">
                   প্রশ্ন {quizIdx + 1} / {quizItems.length} • লেভেল {qItem.sentenceLevel}
                 </span>
@@ -277,17 +277,17 @@ export const SpeakingLab: React.FC<SpeakingLabProps> = ({
                 </span>
               </div>
 
-              <div className="my-6 flex flex-col sm:flex-row items-center gap-5">
+              <div className="my-5 sm:my-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
                 <img
                   src={qItem.word.image}
                   alt="hint"
-                  className="h-32 w-44 shrink-0 rounded-2xl border border-slate-200 dark:border-slate-700 object-cover"
+                  className="h-36 w-full max-w-[240px] sm:h-32 sm:w-44 shrink-0 rounded-2xl border border-slate-200 dark:border-slate-700 object-cover"
                 />
-                <div className="flex-1 text-center sm:text-left">
+                <div className="min-w-0 flex-1 text-center sm:text-left">
                   <p className="font-bn text-sm font-semibold text-emerald-500">
                     বাংলা অর্থ: {qItem.bn}
                   </p>
-                  <h3 className="mt-2 text-xl sm:text-2xl font-extrabold leading-relaxed">
+                  <h3 className="break-words mt-2 text-lg sm:text-2xl font-extrabold leading-relaxed">
                     {selectedChoice ? qItem.fullDe : qItem.maskedDe}
                   </h3>
                   <p className="mt-2 text-xs text-slate-400">

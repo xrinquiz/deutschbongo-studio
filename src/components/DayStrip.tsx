@@ -94,7 +94,7 @@ export const DayStrip: React.FC<DayStripProps> = ({
 
       {/* Expandable 30-Day Grid */}
       {expanded && (
-        <div className="mt-4 grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-10 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
           {daysMeta.map((dm) => {
             const active = dm.day === currentDay;
             const mCount = dayMasteredCounts[dm.day] || 0;

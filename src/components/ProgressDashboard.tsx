@@ -96,7 +96,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-10 gap-2">
                 {days.map((d) => {
                   const m = countForDay(lvl, d.day);
                   const pct = d.count > 0 ? Math.round((m / d.count) * 100) : 0;

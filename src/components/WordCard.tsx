@@ -140,13 +140,13 @@ export const WordCard: React.FC<WordCardProps> = ({
         }`}
       >
         <div className="flex flex-col lg:flex-row">
-          {/* Left Visual Column */}
+          {/* Left Visual Column (side-by-side on tablet sm..lg, stacked on phone, sidebar on desktop lg+) */}
           <div
-            className={`relative flex flex-col justify-between p-4 lg:w-64 lg:shrink-0 lg:border-r ${
+            className={`relative flex flex-col sm:flex-row lg:flex-col justify-between gap-4 lg:gap-0 p-3.5 sm:p-4 lg:w-64 lg:shrink-0 border-b lg:border-b-0 lg:border-r ${
               darkMode ? 'border-slate-800 bg-slate-950/40' : 'border-slate-100 bg-slate-50/70'
             } rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none`}
           >
-            <div>
+            <div className="sm:w-56 sm:shrink-0 lg:w-full">
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <span
                   className={`font-mono-code rounded-lg px-2 py-0.5 text-xs font-bold ${
@@ -177,11 +177,11 @@ export const WordCard: React.FC<WordCardProps> = ({
             </div>
 
             {/* Audio & Status Controls */}
-            <div className="mt-3 flex flex-col gap-2">
+            <div className="mt-1 sm:mt-0 lg:mt-3 flex flex-1 flex-col justify-center gap-2">
               <div className="grid grid-cols-2 gap-1.5">
                 <button
                   onClick={() => speakGerman(word.word, { rate: 0.95 })}
-                  className="flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white transition hover:bg-indigo-500 cursor-pointer"
+                  className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white transition hover:bg-indigo-500 cursor-pointer"
                 >
                   <Volume2 className="h-3.5 w-3.5" />
                   <span>শুনুন</span>
@@ -189,7 +189,7 @@ export const WordCard: React.FC<WordCardProps> = ({
                 <button
                   onClick={() => speakGerman(word.word, { rate: 0.68 })}
                   title="Slow pronunciation (0.68x)"
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-bold transition cursor-pointer ${
+                  className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-bold transition cursor-pointer ${
                     darkMode
                       ? 'border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
@@ -203,7 +203,7 @@ export const WordCard: React.FC<WordCardProps> = ({
               <div className="grid grid-cols-2 gap-1.5">
                 <button
                   onClick={() => onToggleMastered(word.id)}
-                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                  className={`flex min-h-[38px] items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                     isMastered
                       ? 'border-emerald-500 bg-emerald-500 text-white'
                       : darkMode
@@ -217,7 +217,7 @@ export const WordCard: React.FC<WordCardProps> = ({
 
                 <button
                   onClick={() => onToggleReview(word.id)}
-                  className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                  className={`flex min-h-[38px] items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                     isReview
                       ? 'border-amber-500 bg-amber-500 text-white'
                       : darkMode
@@ -233,11 +233,11 @@ export const WordCard: React.FC<WordCardProps> = ({
           </div>
 
           {/* Right Content Column */}
-          <div className="flex-1 p-4 sm:p-5">
+          <div className="min-w-0 flex-1 p-3.5 sm:p-5">
             {/* Word Header & Meanings */}
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+            <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-3">
+              <div className="min-w-0 max-w-full">
+                <h3 lang="de" className="break-words text-lg sm:text-2xl font-extrabold tracking-tight">
                   {word.article ? (
                     <>
                       <span className={badge.accent}>{word.article}</span>{' '}

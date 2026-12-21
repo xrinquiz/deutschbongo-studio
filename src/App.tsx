@@ -285,18 +285,18 @@ export function App() {
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex w-full sm:w-auto flex-wrap items-center gap-2">
                     <div
-                      className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs ${
+                      className={`flex flex-1 sm:flex-initial items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
                         darkMode ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-slate-50'
                       }`}
                     >
-                      <Search className="h-3.5 w-3.5 text-slate-400" />
+                      <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                       <input
                         value={dayQuery}
                         onChange={(e) => setDayQuery(e.target.value)}
                         placeholder="আজকের শব্দে খুঁজুন..."
-                        className="w-36 sm:w-44 bg-transparent outline-none"
+                        className="w-full sm:w-44 bg-transparent outline-none"
                       />
                     </div>
 
