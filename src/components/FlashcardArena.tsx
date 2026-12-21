@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   Volume2,
   RotateCw,
@@ -12,9 +12,10 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
+  Repeat,
 } from 'lucide-react';
 import { VocabWord } from '../types/vocab';
-import { speakGerman } from '../utils/speech';
+import { speakGerman, stopSpeaking } from '../utils/speech';
 
 interface FlashcardArenaProps {
   words: VocabWord[];
@@ -40,7 +41,11 @@ export const FlashcardArena: React.FC<FlashcardArenaProps> = ({
   const [deckFilter, setDeckFilter] = useState<DeckFilter>('ALL');
   const [showVisualOnFront, setShowVisualOnFront] = useState(true);
   const [autoAudio, setAutoAudio] = useState(true);
+  const [repeatLoop, setRepeatLoop] = useState(false);
   const [shuffled, setShuffled] = useState(false);
+
+  const loopTimerRef = useRef<number | null>(null);
+  const loopTokenRef = useRef(0);
 
   const [queue, setQueue] = useState<VocabWord[]>([]);
   const [index, setIndex] = useState(0);
@@ -97,13 +102,46 @@ export const FlashcardArena: React.FC<FlashcardArenaProps> = ({
   const currentCard = queue[index] || null;
 
   useEffect(() => {
-    if (!currentCard || !autoAudio || sessionDone) return;
-    if (direction === 'DE_TO_BN' && !flipped) {
-      speakGerman(currentCard.word, { rate: 0.92 });
-    } else if (direction === 'BN_TO_DE' && flipped) {
-      speakGerman(currentCard.word, { rate: 0.92 });
+    // Invalidate any previous loop or speech when card/mode/toggles change
+    loopTokenRef.current += 1;
+    const token = loopTokenRef.current;
+    if (loopTimerRef.current !== null) {
+      window.clearTimeout(loopTimerRef.current);
+      loopTimerRef.current = null;
     }
-  }, [currentCard, flipped, direction, autoAudio, sessionDone]);
+    stopSpeaking();
+
+    if (!currentCard || sessionDone) return;
+
+    if (repeatLoop) {
+      const playLoop = () => {
+        if (loopTokenRef.current !== token) return;
+        speakGerman(currentCard.word, {
+          rate: 0.9,
+          onEnd: () => {
+            if (loopTokenRef.current !== token) return;
+            loopTimerRef.current = window.setTimeout(playLoop, 950);
+          },
+        });
+      };
+      playLoop();
+    } else if (autoAudio) {
+      if (direction === 'DE_TO_BN' && !flipped) {
+        speakGerman(currentCard.word, { rate: 0.92 });
+      } else if (direction === 'BN_TO_DE' && flipped) {
+        speakGerman(currentCard.word, { rate: 0.92 });
+      }
+    }
+
+    return () => {
+      loopTokenRef.current += 1;
+      if (loopTimerRef.current !== null) {
+        window.clearTimeout(loopTimerRef.current);
+        loopTimerRef.current = null;
+      }
+      stopSpeaking();
+    };
+  }, [currentCard, flipped, direction, autoAudio, repeatLoop, sessionDone]);
 
   const handleFlip = useCallback(() => {
     if (!currentCard) return;
@@ -182,6 +220,8 @@ export const FlashcardArena: React.FC<FlashcardArenaProps> = ({
         handleMarkGotIt();
       } else if (e.key.toLowerCase() === 'a' && currentCard) {
         speakGerman(currentCard.word, { rate: 0.9 });
+      } else if (e.key.toLowerCase() === 'r') {
+        setRepeatLoop((p) => !p);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -247,6 +287,21 @@ export const FlashcardArena: React.FC<FlashcardArenaProps> = ({
           >
             <Volume2 className="h-3.5 w-3.5" />
             <span>অটো অডিও</span>
+          </button>
+
+          <button
+            onClick={() => setRepeatLoop((p) => !p)}
+            title="একটানা জার্মান উচ্চারণ রিপিট করতে থাকবে"
+            className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+              repeatLoop
+                ? 'border-rose-500 bg-rose-600 text-white shadow-sm shadow-rose-500/25'
+                : darkMode
+                ? 'border-slate-700 bg-slate-800 text-slate-400 hover:text-slate-200'
+                : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <Repeat className={`h-3.5 w-3.5 ${repeatLoop ? 'animate-spin' : ''}`} style={repeatLoop ? { animationDuration: '4s' } : undefined} />
+            <span>{repeatLoop ? 'রিপিট লুপ: চালু' : 'রিপিট লুপ'}</span>
           </button>
 
           <button
@@ -356,7 +411,12 @@ export const FlashcardArena: React.FC<FlashcardArenaProps> = ({
             <span className={darkMode ? 'text-slate-300' : 'text-slate-600'}>
               কার্ড {index + 1} / {queue.length}
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {repeatLoop && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-2.5 py-0.5 text-rose-500 animate-pulse">
+                  <Repeat className="h-3.5 w-3.5" /> জার্মান অডিও লুপ চালু
+                </span>
+              )}
               {isCurrentMastered && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-emerald-500">
                   <CheckCircle2 className="h-3.5 w-3.5" /> পেরেছি
