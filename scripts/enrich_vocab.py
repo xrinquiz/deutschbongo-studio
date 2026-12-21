@@ -71,11 +71,17 @@ def detect_pos_and_grammar(word: str, plural: str, en: str):
         m_tail_pl = re.match(r"^(\S+)\s+(die\s+\S+)$", bare)
         if m_tail_pl:
             bare = m_tail_pl.group(1).strip()
-        is_plural_only = (art == "die" and "(Pl.)" in word) or bare.endswith("Pl.")
+        bare_clean = bare.replace("(Pl.)", "").strip()
+        is_plural_only = (
+            (art == "die" and "(Pl.)" in word)
+            or bare.endswith("Pl.")
+            or bare_clean in {"Eltern", "Leute", "Ferien", "Sommerferien", "Winterferien", "Möbel", "Geschwister", "Kosten", "Lebensmittel", "Daten", "Finanzen", "Schulden", "Zinsen"}
+            or (art == "die" and not plural and bare_clean.endswith(("ferien", "eltern", "leute", "kosten", "geschwister")))
+        )
         return {
             "pos": "noun",
             "article": art,
-            "bare": bare.replace("(Pl.)", "").strip(),
+            "bare": bare_clean,
             "is_plural_only": is_plural_only,
             "conj_note": conj_note,
         }
@@ -135,31 +141,34 @@ def noun_forms(art: str, bare: str):
     }
 
 def classify_semantic(gram: dict, en: str, chapter: str) -> str:
-    txt = f"{en} {chapter}".lower()
+    en_low = en.lower()
+    def has_any(words_list):
+        return any(re.search(rf"\b{re.escape(k)}\b", en_low) for k in words_list)
+
     if gram["pos"] == "noun":
-        if any(k in txt for k in ["(m)", "(f)", "female", "male", "person", "worker", "clerk", "agent", "doctor", "teacher", "student", "friend", "colleague", "musician", "singer", "apprentice", "trainee", "soldier", "author", "neighbor", "member", "customer", "guest", "driver", "boss", "chef", "police", "firefighter", "cleaner"]):
+        if has_any(["female", "male", "person", "worker", "clerk", "agent", "doctor", "physician", "teacher", "student", "pupil", "friend", "colleague", "musician", "singer", "apprentice", "trainee", "soldier", "author", "neighbor", "member", "customer", "guest", "driver", "boss", "chef", "police", "firefighter", "cleaner", "composer", "hunter", "sailor", "director", "manager", "partner", "child", "boy", "girl", "man", "woman", "mother", "father", "brother", "sister", "parents", "artist", "actor", "waiter", "cook", "baker", "pilot", "engineer", "nurse", "therapist", "lawyer", "judge", "coach", "trainer", "player", "visitor", "tourist", "passenger", "expert", "specialist"]) or "(m)" in en_low or "(f)" in en_low:
             return "person"
-        if any(k in txt for k in ["station", "office", "room", "building", "shop", "store", "market", "school", "university", "hospital", "hotel", "restaurant", "café", "park", "city", "town", "country", "village", "street", "place", "center", "centre", "museum", "airport", "hall", "kitchen", "bathroom", "garden", "forest", "beach", "lake", "sea"]):
+        if has_any(["station", "office", "authority", "room", "building", "shop", "store", "market", "supermarket", "school", "college", "hospital", "clinic", "hotel", "restaurant", "café", "cafe", "park", "city", "town", "country", "village", "street", "road", "square", "center", "centre", "museum", "airport", "hall", "kitchen", "bathroom", "bedroom", "garden", "cinema", "theater", "theatre", "bank", "library", "bakery", "pharmacy", "station", "stop", "harbor", "port", "studio", "factory", "company", "firm"]) or re.search(r"\buniversity\b(?! entrance)", en_low):
             return "place"
-        if any(k in txt for k in ["food", "bread", "meat", "fish", "fruit", "apple", "mushroom", "soup", "cake", "coffee", "tea", "water", "juice", "milk", "beer", "wine", "cheese", "salad", "meal", "breakfast", "dinner", "lunch", "sugar", "salt", "vegetable", "snack"]):
+        if has_any(["food", "bread", "meat", "fish", "fruit", "apple", "mushroom", "soup", "cake", "coffee", "tea", "water", "juice", "milk", "beer", "wine", "cheese", "salad", "meal", "breakfast", "dinner", "lunch", "sugar", "salt", "vegetable", "snack", "butter", "egg", "rice", "pasta", "pizza", "chocolate", "ice cream", "dish", "drink", "beverage"]):
             return "food"
-        if any(k in txt for k in ["car", "train", "bus", "bike", "bicycle", "plane", "flight", "ticket", "ship", "boat", "tram", "subway", "taxi", "vehicle", "traffic", "highway", "road"]):
+        if has_any(["car", "train", "bus", "bike", "bicycle", "plane", "airplane", "flight", "ticket", "ship", "boat", "tram", "subway", "taxi", "vehicle", "motorcycle", "ferry", "scooter"]):
             return "transport"
-        if any(k in txt for k in ["book", "pen", "bag", "key", "phone", "laptop", "computer", "table", "chair", "bed", "window", "door", "net", "glasses", "camera", "card", "letter", "newspaper", "shirt", "shoe", "jacket", "coat", "instrument", "tool", "machine", "device", "ribbon", "checklist"]):
+        if has_any(["book", "pen", "pencil", "bag", "backpack", "suitcase", "key", "phone", "smartphone", "laptop", "computer", "tablet", "table", "chair", "bed", "window", "door", "net", "glasses", "sunglasses", "camera", "card", "letter", "newspaper", "magazine", "shirt", "shoe", "shoes", "jacket", "coat", "dress", "pants", "trousers", "instrument", "guitar", "piano", "tool", "machine", "device", "ribbon", "checklist", "toothpaste", "toothbrush", "soap", "towel", "bottle", "cup", "glass", "plate", "spoon", "fork", "knife", "umbrella", "watch", "clock", "lamp", "mirror", "pillow", "blanket", "gift", "present", "passport", "wallet", "money", "coin", "ring"]):
             return "object"
-        if any(k in txt for k in ["sky", "sun", "moon", "star", "cloud", "rain", "wind", "snow", "weather", "tree", "flower", "plant", "animal", "dog", "cat", "bird", "fish", "insect", "mushroom", "mountain", "river", "nature", "earth", "fire", "air"]):
+        if has_any(["sky", "sun", "moon", "star", "cloud", "rain", "wind", "snow", "weather", "tree", "flower", "plant", "animal", "dog", "cat", "bird", "insect", "mountain", "river", "lake", "sea", "ocean", "forest", "woods", "valley", "hill", "island", "beach", "thunder", "lightning", "storm", "fly", "bee", "mosquito", "nature", "earth", "fire", "air", "smoke", "shadow"]):
             return "nature"
         return "concept"
     if gram["pos"] == "verb":
-        if any(k in txt for k in ["speak", "talk", "say", "ask", "answer", "tell", "explain", "describe", "call", "discuss", "repeat", "read", "write", "sign", "interpret", "translate", "suggest"]):
+        if has_any(["speak", "talk", "say", "ask", "answer", "tell", "explain", "describe", "call", "discuss", "repeat", "read", "write", "sign", "interpret", "translate", "suggest", "thank", "greet"]):
             return "comm"
-        if any(k in txt for k in ["go", "come", "drive", "travel", "walk", "run", "fly", "swim", "return", "arrive", "leave", "move", "fall", "climb"]):
+        if has_any(["go", "come", "drive", "travel", "walk", "run", "fly", "swim", "return", "arrive", "leave", "move", "fall", "climb", "ride"]):
             return "motion"
         return "action"
     if gram["pos"] == "adj":
-        if any(k in en.lower() for k in ["bulgarian", "german", "english", "indonesian", "italian", "japanese", "russian", "serbian", "turkish", "hungarian", "chinese", "french", "spanish", "arabic", "polish", "portuguese", "dutch", "greek", "korean"]):
+        if has_any(["bulgarian", "german", "english", "indonesian", "italian", "japanese", "russian", "serbian", "turkish", "hungarian", "chinese", "french", "spanish", "arabic", "polish", "portuguese", "dutch", "greek", "korean", "bengali"]):
             return "language"
-        if any(k in en.lower() for k in ["today", "tomorrow", "yesterday", "always", "never", "often", "sometimes", "soon", "at the most", "at least", "therefore", "when", "however", "actually", "already", "still", "perhaps", "maybe", "mostly", "only"]):
+        if has_any(["today", "tomorrow", "yesterday", "always", "never", "often", "sometimes", "soon", "at the most", "at least", "therefore", "when", "however", "actually", "already", "still", "perhaps", "maybe", "mostly", "only", "first", "especially", "finally", "unfortunately"]):
             return "adverb"
         return "adj"
     return "phrase"
@@ -172,22 +181,67 @@ def make_zu_infinitive(gram: dict) -> str:
 def cap_first(s: str) -> str:
     return s[0].upper() + s[1:] if s else s
 
+def bn_infinitive(bn_phrase: str) -> str:
+    """Convert Bengali verbal noun ('সাজানো', 'করা', 'দেওয়া') to infinitive ('সাজাতে', 'করতে', 'দিতে') for 'চাই/পারি'."""
+    s = bn_phrase.split(",")[0].split("/")[0].strip()
+    if not s:
+        return bn_phrase
+    replacements = [
+        ("দেওয়া", "দিতে"), ("নেওয়া", "নিতে"), ("হওয়া", "হতে"), ("যাওয়া", "যেতে"),
+        ("পাওয়া", "পেতে"), ("খাওয়া", "খেতে"), ("গাওয়া", "গাইতে"), ("শোয়া", "শুতে"),
+        ("করা", "করতে"), ("বলা", "বলতে"), ("পড়া", "পড়তে"), ("লেখা", "লিখতে"),
+        ("দেখা", "দেখতে"), ("শোনা", "শুনতে"), ("জানা", "জানতে"), ("থাকা", "থাকতে"),
+        ("রাখা", "রাখতে"), ("চলা", "চলতে"), ("পারা", "পারতে"), ("বোঝা", "বুঝতে"),
+        ("শেখা", "শিখতে"), ("শিখা", "শিখতে"), ("কেনা", "কিনতে"), ("বেচা", "বেচতে"),
+        ("আসা", "আসতে"), ("বসা", "বসতে"), ("হাসা", "হাসতে"), ("কাঁদা", "কাঁদতে"),
+        ("খোঁজা", "খুঁজতে"), ("খোলা", "খুলতে"), ("ধরা", "ধরতে"), ("ছাড়", "ছাড়তে"),
+        ("মারা", "মারতে"), ("তোলা", "তুলতে"), ("ফেলা", "ফেলতে"), ("আনা", "আনতে"),
+    ]
+    for suf, rep in replacements:
+        if s.endswith(suf):
+            return s[:-len(suf)] + rep
+    if s.endswith("ানো"):
+        return s[:-3] + "াতে"
+    if s.endswith("নো"):
+        return s[:-2] + "তে"
+    if s.endswith("া"):
+        return s[:-1] + "তে"
+    return s
+
 def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
     pdf_sent = w["pdfSent"]
     pdf_lvl = pdf_sent["level"]
     bn_meaning = w["bn"]
+    bn_short = bn_meaning.split(",")[0].split("/")[0].strip() or bn_meaning
     en_meaning = w["en"]
+    en_short = en_meaning.split(",")[0].split("/")[0].strip() or en_meaning
     bare = gram["bare"]
 
     generated = {}
 
     if gram["pos"] == "noun":
         f = noun_forms(gram["article"], bare)
-        if sem == "person":
+        if gram.get("is_plural_only"):
             generated["A1"] = {
-                "de": f"Heute treffe ich {f['acc_indef']}. {cap_first(f['nom_def'])} ist sehr freundlich.",
-                "en": f"Today I am meeting a/an {en_meaning}. He/she is very friendly.",
-                "bn": f"আজ আমার এক {bn_meaning}-এর সাথে দেখা হচ্ছে। তিনি খুবই বন্ধুত্বপূর্ণ।",
+                "de": f"Die {bare} sind schön.",
+                "en": f"The {en_meaning} are nice.",
+                "bn": f"{bn_meaning} খুব সুন্দর।",
+            }
+            generated["A2"] = {
+                "de": f"Wir haben uns schon lange auf die {bare} gefreut.",
+                "en": f"We have been looking forward to the {en_meaning} for a long time.",
+                "bn": f"আমরা অনেক দিন ধরে {bn_meaning}-এর অপেক্ষায় ছিলাম।",
+            }
+            generated["B2"] = {
+                "de": f"In der Planung für das kommende Jahr spielen die {bare} eine wichtige Rolle.",
+                "en": f"In the planning for the coming year, the {en_meaning} play an important role.",
+                "bn": f"আগামী বছরের পরিকল্পনায় {bn_meaning} একটি গুরুত্বপূর্ণ ভূমিকা পালন করে।",
+            }
+        elif sem == "person":
+            generated["A1"] = {
+                "de": f"{cap_first(f['nom_def'])} ist heute hier.",
+                "en": f"The {en_meaning} is here today.",
+                "bn": f"{bn_meaning} আজ এখানে আছেন।",
             }
             generated["A2"] = {
                 "de": f"Gestern habe ich kurz mit {f['dat_def']} gesprochen, weil ich eine wichtige Frage hatte.",
@@ -201,9 +255,9 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
             }
         elif sem == "place":
             generated["A1"] = {
-                "de": f"Entschuldigung, wo ist {f['nom_def']}? Ich suche {f['acc_def']}.",
-                "en": f"Excuse me, where is the {en_meaning}? I am looking for the {en_meaning}.",
-                "bn": f"দুঃখিত, {bn_meaning} কোথায়? আমি {bn_meaning} খুঁজছি।",
+                "de": f"Wo ist {f['nom_def']}?",
+                "en": f"Where is the {en_meaning}?",
+                "bn": f"{bn_meaning} কোথায়?",
             }
             generated["A2"] = {
                 "de": f"Nach dem Kurs gehe ich noch zu {f['dat_def']}, weil es ganz in der Nähe liegt.",
@@ -217,9 +271,9 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
             }
         elif sem == "food":
             generated["A1"] = {
-                "de": f"Ich möchte bitte {f['acc_indef']}. Das schmeckt sehr gut.",
-                "en": f"I would like a/some {en_meaning}, please. That tastes very good.",
-                "bn": f"দয়া করে আমাকে {bn_meaning} দিন। এটি খেতে খুব ভালো।",
+                "de": f"Ich möchte {f['acc_indef']}, bitte.",
+                "en": f"I would like a/some {en_meaning}, please.",
+                "bn": f"দয়া করে আমাকে {bn_meaning} দিন।",
             }
             generated["A2"] = {
                 "de": f"Am Wochenende haben wir {f['acc_def']} gemeinsam gekauft und zu Hause probiert.",
@@ -233,9 +287,9 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
             }
         elif sem == "transport":
             generated["A1"] = {
-                "de": f"Heute nehme ich {f['acc_def']}. Das ist sehr praktisch.",
-                "en": f"Today I am taking the {en_meaning}. That is very practical.",
-                "bn": f"আজ আমি {bn_meaning} ব্যবহার করছি। এটি খুবই সুবিধাজনক।",
+                "de": f"Ich nehme {f['acc_def']}.",
+                "en": f"I am taking the {en_meaning}.",
+                "bn": f"আমি {bn_meaning} নিচ্ছি।",
             }
             generated["A2"] = {
                 "de": f"Wenn ich pünktlich ankommen möchte, plane ich meine Zeit mit {f['dat_def']} genau ein.",
@@ -249,9 +303,9 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
             }
         elif sem == "object":
             generated["A1"] = {
-                "de": f"Hast du {f['acc_indef']}? Ich brauche {f['acc_def']} jetzt.",
-                "en": f"Do you have a {en_meaning}? I need the {en_meaning} now.",
-                "bn": f"তোমার কাছে কি {bn_meaning} আছে? আমার এখন {bn_meaning} দরকার।",
+                "de": f"Ich brauche {f['acc_indef']}.",
+                "en": f"I need a {en_meaning}.",
+                "bn": f"আমার একটি {bn_meaning} দরকার।",
             }
             generated["A2"] = {
                 "de": f"Bevor wir losgehen, legen wir {f['acc_def']} bereit, damit wir nichts vergessen.",
@@ -265,9 +319,9 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
             }
         elif sem == "nature":
             generated["A1"] = {
-                "de": f"Schau mal, {f['nom_def']} sieht heute wirklich interessant aus.",
-                "en": f"Look, the {en_meaning} looks really interesting today.",
-                "bn": f"দেখো, আজ {bn_meaning} দেখতে সত্যিই দারুণ লাগছে।",
+                "de": f"Schau mal: {f['nom_def']}!",
+                "en": f"Look: the {en_meaning}!",
+                "bn": f"দেখো: {bn_meaning}!",
             }
             generated["A2"] = {
                 "de": f"Bei unserem Spaziergang draußen haben wir auf {f['acc_def']} geachtet.",
@@ -280,11 +334,19 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
                 "bn": f"যিনি প্রকৃতিকে মনোযোগ দিয়ে পর্যবেক্ষণ করেন, তিনি সহজেই বুঝতে পারেন পরিবেশে {bn_meaning} কী ভূমিকা রাখে।",
             }
         else:  # concept
-            generated["A1"] = {
-                "de": f"{cap_first(f['nom_def'])} ist heute ein wichtiges Thema für uns.",
-                "en": f"The {en_meaning} is an important topic for us today.",
-                "bn": f"আজ আমাদের জন্য '{bn_meaning}' একটি গুরুত্বপূর্ণ বিষয়।",
-            }
+            is_negative = any(k in en_meaning.lower() for k in ["problem", "error", "mistake", "stress", "danger", "accident", "fear", "pain", "damage", "crisis", "conflict", "loss", "risk", "trouble", "illness", "disease", "garbage", "waste", "noise", "limitation"])
+            if is_negative:
+                generated["A1"] = {
+                    "de": f"Das ist {f['nom_indef']}.",
+                    "en": f"That is a {en_meaning}.",
+                    "bn": f"এটি একটি {bn_meaning}।",
+                }
+            else:
+                generated["A1"] = {
+                    "de": f"{cap_first(f['nom_def'])} ist wichtig.",
+                    "en": f"The {en_meaning} is important.",
+                    "bn": f"{bn_meaning} গুরুত্বপূর্ণ।",
+                }
             generated["A2"] = {
                 "de": f"Im Unterricht haben wir über {f['acc_def']} gesprochen, weil das im Alltag oft vorkommt.",
                 "en": f"In class we talked about {en_meaning} because that happens often in everyday life.",
@@ -299,46 +361,84 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
     elif gram["pos"] == "verb":
         inf = gram["inf"]
         zu_inf = make_zu_infinitive(gram)
+        bn_inf = bn_infinitive(bn_meaning)
+        trans_kw = ["throw", "keep", "decorate", "solve", "take", "buy", "make", "eat", "drink", "read", "write", "learn", "find", "open", "close", "use", "apply", "bring", "call", "ask", "explain", "describe", "check", "choose", "clean", "pay", "change", "start", "stop", "wear", "wash", "cook", "order", "book", "shoot", "build", "repair", "save", "send", "show", "visit", "watch", "hear", "see", "need", "love", "like", "know", "understand", "forget", "remember", "repeat", "sign", "free", "clear", "switch off", "turn off", "write additionally", "undertake", "do something"]
+        impersonal_kw = ["seem", "appear", "happen", "occur", "cost", "last", "belong", "fit", "suit", "taste", "smell", "mean", "exist", "weigh", "matter", "function", "work out"]
+        en_low = en_meaning.lower()
+        is_trans = any(re.search(rf"\b{re.escape(k)}\b", en_low) for k in trans_kw)
+        is_imp = any(re.search(rf"\b{re.escape(k)}\b", en_low) for k in impersonal_kw)
         if gram["is_reflexive"]:
             generated["A1"] = {
-                "de": f"Ich möchte mich heute kurz {inf}.",
-                "en": f"I would like to {en_meaning} briefly today.",
-                "bn": f"আমি আজ একটু {bn_meaning} চাই।",
+                "de": f"Wir wollen uns {inf}.",
+                "en": f"We want to {en_short}.",
+                "bn": f"আমরা {bn_inf} চাই।",
             }
             generated["A2"] = {
                 "de": f"Wenn ich Zeit habe, kann ich mich in Ruhe {inf}.",
-                "en": f"When I have time, I can {en_meaning} in peace.",
-                "bn": f"আমার সময় থাকলে আমি শান্তভাবে {bn_meaning} পারি।",
+                "en": f"When I have time, I can {en_short} in peace.",
+                "bn": f"আমার সময় থাকলে আমি শান্তভাবে {bn_inf} পারি।",
             }
             generated["B2"] = {
                 "de": f"In solchen Situationen hilft es weiter, sich bewusst {zu_inf}, bevor man eine Entscheidung trifft.",
-                "en": f"In such situations it helps to consciously {en_meaning} before making a decision.",
+                "en": f"In such situations it helps to consciously {en_short} before making a decision.",
                 "bn": f"এ ধরনের পরিস্থিতিতে কোনো সিদ্ধান্ত নেওয়ার আগে সচেতনভাবে {bn_meaning} অনেক কাজে আসে।",
             }
-        else:
+        elif is_trans:
             generated["A1"] = {
-                "de": f"Ich möchte das heute gern {inf}.",
-                "en": f"I would like to {en_meaning} today.",
-                "bn": f"আমি আজ এটি {bn_meaning} চাই।",
+                "de": f"Ich möchte das {inf}.",
+                "en": f"I would like to {en_short} that.",
+                "bn": f"আমি এটি {bn_inf} চাই।",
             }
             generated["A2"] = {
                 "de": f"Wir bleiben noch hier, weil wir das heute zusammen {inf} wollen.",
-                "en": f"We are still staying here because we want to {en_meaning} together today.",
-                "bn": f"আমরা এখনো এখানে আছি কারণ আজ একসাথে আমরা {bn_meaning} চাই।",
+                "en": f"We are still staying here because we want to {en_short} together today.",
+                "bn": f"আমরা এখনো এখানে আছি কারণ আজ একসাথে আমরা এটি {bn_inf} চাই।",
             }
             generated["B2"] = {
                 "de": f"Je nach Situation kann es sinnvoll sein, gezielt {zu_inf}, statt abzuwarten.",
-                "en": f"Depending on the situation, it can make sense to purposefully {en_meaning} instead of waiting.",
+                "en": f"Depending on the situation, it can make sense to purposefully {en_short} instead of waiting.",
                 "bn": f"পরিস্থিতি অনুযায়ী অপেক্ষা না করে সচেতনভাবে {bn_meaning} বেশ কার্যকর হতে পারে।",
+            }
+        elif is_imp:
+            generated["A1"] = {
+                "de": f"Das kann {inf}.",
+                "en": f"That can {en_short}.",
+                "bn": f"এটি {bn_inf} পারে।",
+            }
+            generated["A2"] = {
+                "de": f"Manchmal weiß man nicht genau, warum so etwas {inf} kann.",
+                "en": f"Sometimes you don't know exactly why something like that can {en_short}.",
+                "bn": f"মাঝে মাঝে বোঝা যায় না কেন এমনটা {bn_inf} পারে।",
+            }
+            generated["B2"] = {
+                "de": f"Je nach Situation kann es vorkommen, dass ein Eindruck völlig anders als erwartet {inf} kann.",
+                "en": f"Depending on the situation, it may happen that things {en_short} differently than expected.",
+                "bn": f"পরিস্থিতি ভেদে প্রত্যাশার চেয়ে ভিন্নভাবে এটি {bn_inf} পারে।",
+            }
+        else:
+            generated["A1"] = {
+                "de": f"Wir können jetzt {inf}.",
+                "en": f"We can {en_short} now.",
+                "bn": f"আমরা এখন {bn_inf} পারি।",
+            }
+            generated["A2"] = {
+                "de": f"Am Wochenende haben wir viel Zeit, also können wir einfach {inf}.",
+                "en": f"On the weekend we have a lot of time, so we can simply {en_short}.",
+                "bn": f"সপ্তাহান্তে আমাদের অনেক সময় আছে, তাই আমরা সহজেই {bn_inf} পারি।",
+            }
+            generated["B2"] = {
+                "de": f"Je nach Situation kann es sinnvoll sein, rechtzeitig {zu_inf}, statt abzuwarten.",
+                "en": f"Depending on the situation, it can make sense to {en_meaning} in good time instead of waiting.",
+                "bn": f"পরিস্থিতি অনুযায়ী অপেক্ষা না করে সময়মতো {bn_meaning} বেশ কার্যকর হতে পারে।",
             }
 
     elif gram["pos"] == "adj":
         if sem == "language":
             other_lang = "Englisch" if bare == "Deutsch" else "Deutsch"
             generated["A1"] = {
-                "de": f"Ich lerne {bare} und spreche schon ein bisschen {bare}.",
-                "en": f"I am learning {en_meaning} and already speak a little {en_meaning}.",
-                "bn": f"আমি {bn_meaning} শিখছি এবং ইতোমধ্যে একটু একটু {bn_meaning} বলতে পারি।",
+                "de": f"Ich spreche ein bisschen {bare}.",
+                "en": f"I speak a little {en_meaning}.",
+                "bn": f"আমি একটু {bn_meaning} বলি।",
             }
             generated["A2"] = {
                 "de": f"Mein Kollege kommt aus dem Ausland und spricht fließend {bare}, obwohl er auch {other_lang} lernt.",
@@ -352,9 +452,9 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
             }
         elif sem == "adverb":
             generated["A1"] = {
-                "de": f"Im Alltag hört man '{bare}' sehr oft.",
-                "en": f"In everyday life you hear '{bare}' ({en_meaning}) very often.",
-                "bn": f"দৈনন্দিন কথাবার্তায় '{bare}' ({bn_meaning}) কথাটি খুব বেশি শোনা যায়।",
+                "de": f"Man sagt oft „{bare}“.",
+                "en": f"People often say '{bare}' ({en_meaning}).",
+                "bn": f"সবাই প্রায়ই '{bare}' ({bn_meaning}) বলে।",
             }
             generated["A2"] = {
                 "de": f"Wenn ich auf Deutsch erzähle, benutze ich '{bare}', damit mein Satz klarer klingt.",
@@ -368,9 +468,9 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
             }
         else:
             generated["A1"] = {
-                "de": f"Das ist heute wirklich {bare}.",
-                "en": f"That is really {en_meaning} today.",
-                "bn": f"আজ এটি সত্যিই খুব {bn_meaning}।",
+                "de": f"Das ist {bare}.",
+                "en": f"That is {en_meaning}.",
+                "bn": f"এটি {bn_meaning}।",
             }
             generated["A2"] = {
                 "de": f"Auf den ersten Blick wirkt alles {bare}, aber wir schauen genau hin.",
@@ -384,9 +484,9 @@ def build_sentences_and_usage(w: dict, chapter: str, gram: dict, sem: str):
             }
     else:  # phrase
         generated["A1"] = {
-            "de": f"Im Gespräch sagt man oft: „{bare}“.",
-            "en": f"In conversation people often say: '{bare}' ({en_meaning}).",
-            "bn": f"কথা বলার সময় জার্মানরা প্রায়ই বলে: '{bare}' ({bn_meaning})।",
+            "de": f"Wir sagen oft: „{bare}“.",
+            "en": f"We often say: '{bare}' ({en_meaning}).",
+            "bn": f"আমরা প্রায়ই বলি: '{bare}' ({bn_meaning})।",
         }
         generated["A2"] = {
             "de": f"Wenn man höflich und natürlich klingen möchte, passt „{bare}“ sehr gut.",
