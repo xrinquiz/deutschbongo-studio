@@ -589,6 +589,20 @@ def main():
             if wid in MISSING_BN_FIXES and not w["pdfSent"]["bn"]:
                 w["pdfSent"]["bn"] = MISSING_BN_FIXES[wid]
 
+            # Split any un-parenthesized English translation stuck inside pdfSent.de
+            if not w["pdfSent"]["en"] and re.search(r"[.!?]\s+[A-Z]", w["pdfSent"]["de"]):
+                parts = re.split(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ])", w["pdfSent"]["de"])
+                if len(parts) >= 2:
+                    last_part = parts[-1]
+                    if re.search(r"\b(the|is|are|was|were|he|she|they|it|his|her|you|many|after|during|this|that|with|from|for|to)\b", last_part.lower()) and not re.search(r"[äöüßÄÖÜ]", last_part):
+                        # Find boundary where English starts
+                        for split_i in range(1, len(parts)):
+                            cand_en = " ".join(parts[split_i:])
+                            if re.search(r"\b(the|is|are|was|were|he|she|they|it|his|her|you|many|after|during|this|that|with|from|for|to|of|a|an)\b", cand_en.lower()) and not re.search(r"[äöüßÄÖÜ]", cand_en):
+                                w["pdfSent"]["de"] = " ".join(parts[:split_i]).strip()
+                                w["pdfSent"]["en"] = cand_en.strip()
+                                break
+
             gram = detect_pos_and_grammar(w["word"], w["plural"], w["en"])
             sem = classify_semantic(gram, w["en"], chapter)
             sentences, usage = build_sentences_and_usage(w, chapter, gram, sem)
