@@ -12,8 +12,9 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Apple,
 } from 'lucide-react';
-import { Level, StudyMode, DayMeta, SearchEntry } from '../types/vocab';
+import { Level, SearchLevel, StudyMode, DayMeta, SearchEntry } from '../types/vocab';
 
 interface NavbarProps {
   level: Level;
@@ -30,7 +31,7 @@ interface NavbarProps {
   onSelectMode: (m: StudyMode) => void;
   onToggleDark: () => void;
   onOpenSettings: () => void;
-  onJumpToWord: (level: Level, day: number, wordId: string) => void;
+  onJumpToWord: (level: SearchLevel, day: number, wordId: string) => void;
 }
 
 const LEVELS: Level[] = ['A1', 'A2', 'B1'];
@@ -286,6 +287,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {(
               [
                 { id: 'study', label: 'ভোকাবুলারি ও বাক্য', sub: 'Study Deck', icon: BookOpen },
+                { id: 'obst_gemuese', label: 'ফল ও শাকসবজি', sub: 'Obst & Gemüse', icon: Apple },
                 { id: 'flashcards', label: 'ফ্ল্যাশকার্ড প্র্যাকটিস', sub: 'DE ↔ BN Flip', icon: Layers },
                 { id: 'speaking', label: 'স্পিকিং ও বাক্য ল্যাব', sub: 'Quiz & Shadowing', icon: Mic },
                 { id: 'progress', label: 'আমার অগ্রগতি', sub: '30-Day Tracker', icon: BarChart3 },
@@ -359,11 +361,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
             <div className="max-h-96 overflow-y-auto p-2">
               {loadingIdx && (
-                <p className="py-8 text-center text-sm text-slate-400">Loading 5,465-word search index...</p>
+                <p className="py-8 text-center text-sm text-slate-400">Loading 5,765-word search index...</p>
               )}
               {!loadingIdx && !query.trim() && (
                 <p className="py-8 text-center text-xs text-slate-400">
-                  A1, A2, B1 — সব ৩০ দিনের ৫,৪৬৫টি শব্দের মধ্যে সরাসরি খুঁজুন
+                  A1, A2, B1 ও ফল-শাকসবজি — মোট ৫,৭৬৫টি শব্দের মধ্যে সরাসরি খুঁজুন
                 </p>
               )}
               {!loadingIdx && query.trim() && results.length === 0 && (
@@ -387,8 +389,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                       {r.e} • <span className="font-bn">{r.b}</span>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-lg bg-indigo-500/15 px-2.5 py-1 text-xs font-bold text-indigo-500">
-                    {r.l} • Day {String(r.d).padStart(2, '0')}
+                  <span
+                    className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold ${
+                      r.l === 'OG'
+                        ? 'bg-emerald-500/15 text-emerald-500'
+                        : 'bg-indigo-500/15 text-indigo-500'
+                    }`}
+                  >
+                    {r.l === 'OG'
+                      ? r.d === 1
+                        ? '🍎 Obst'
+                        : '🥦 Gemüse'
+                      : `${r.l} • Day ${String(r.d).padStart(2, '0')}`}
                   </span>
                 </button>
               ))}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, RotateCcw, Flame, Award, Trash2 } from 'lucide-react';
+import { CheckCircle2, RotateCcw, Flame, Award, Trash2, Apple } from 'lucide-react';
 import { IndexMeta, Level, UserProgress } from '../types/vocab';
 
 interface ProgressDashboardProps {
@@ -7,6 +7,7 @@ interface ProgressDashboardProps {
   progress: UserProgress;
   darkMode: boolean;
   onJumpToDay: (level: Level, day: number) => void;
+  onJumpToObstGemuese: () => void;
   onResetProgress: () => void;
 }
 
@@ -17,12 +18,14 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
   progress,
   darkMode,
   onJumpToDay,
+  onJumpToObstGemuese,
   onResetProgress,
 }) => {
   const masteredIds = Object.keys(progress.mastered).filter((k) => progress.mastered[k]);
   const reviewIds = Object.keys(progress.review).filter((k) => progress.review[k]);
-  const totalWords = indexMeta?.totalWords || 5465;
+  const totalWords = (indexMeta?.totalWords || 5465) + 300;
   const overallPct = Math.round((masteredIds.length / totalWords) * 100);
+  const ogMastered = masteredIds.filter((id) => id.startsWith('og_')).length;
 
   const countForDay = (lvl: Level, day: number) => {
     const prefix = `${lvl.toLowerCase()}_d${String(day).padStart(2, '0')}_`;
@@ -129,6 +132,33 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
             </div>
           );
         })}
+
+      {/* Obst & Gemüse Progress Card */}
+      <div className={`rounded-2xl border p-5 ${surface}`}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Apple className="h-5 w-5 text-emerald-500" />
+            <div>
+              <h3 className="text-lg font-extrabold">Obst & Gemüse — ৩০০টি ফল ও শাকসবজি</h3>
+              <p className="font-bn text-xs text-slate-400">
+                ১৫০টি ফলের নাম (Obst) + ১৫০টি শাকসবজির নাম (Gemüse)
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-bold text-emerald-500">{ogMastered} / 300 Mastered</span>
+            <button
+              onClick={onJumpToObstGemuese}
+              className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500 cursor-pointer"
+            >
+              খুলুন →
+            </button>
+          </div>
+        </div>
+        <div className="mt-3 h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div className="h-full bg-emerald-500" style={{ width: `${Math.round((ogMastered / 300) * 100)}%` }} />
+        </div>
+      </div>
 
       <div className="flex justify-end">
         <button

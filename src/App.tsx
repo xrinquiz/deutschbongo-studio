@@ -5,6 +5,7 @@ import {
   StudyMode,
   IndexMeta,
   DayData,
+  ObstGemueseData,
   UserProgress,
 } from './types/vocab';
 import {
@@ -22,6 +23,7 @@ import { FlashcardArena } from './components/FlashcardArena';
 import { SpeakingLab } from './components/SpeakingLab';
 import { ProgressDashboard } from './components/ProgressDashboard';
 import { SettingsModal } from './components/SettingsModal';
+import { ObstGemueseView } from './components/ObstGemueseView';
 
 type PosFilter = 'ALL' | 'noun' | 'verb' | 'adj_phrase' | 'UNMASTERED' | 'REVIEW';
 
@@ -36,6 +38,8 @@ export function App() {
   const [indexMeta, setIndexMeta] = useState<IndexMeta | null>(null);
   const [dayData, setDayData] = useState<DayData | null>(null);
   const [loadingDay, setLoadingDay] = useState<boolean>(true);
+  const [obstGemueseData, setObstGemueseData] = useState<ObstGemueseData | null>(null);
+  const [loadingOg, setLoadingOg] = useState<boolean>(false);
   const [posFilter, setPosFilter] = useState<PosFilter>('ALL');
   const [dayQuery, setDayQuery] = useState('');
   const [highlightedWordId, setHighlightedWordId] = useState<string | null>(null);
@@ -76,6 +80,19 @@ export function App() {
       })
       .catch(() => setLoadingDay(false));
   }, [level, day]);
+
+  useEffect(() => {
+    if (mode === 'obst_gemuese' && !obstGemueseData && !loadingOg) {
+      setLoadingOg(true);
+      fetch('/data/obst_gemuese.json')
+        .then((r) => r.json())
+        .then((data: ObstGemueseData) => {
+          setObstGemueseData(data);
+          setLoadingOg(false);
+        })
+        .catch(() => setLoadingOg(false));
+    }
+  }, [mode, obstGemueseData, loadingOg]);
 
   // Scroll to highlighted word after day loads
   useEffect(() => {
@@ -196,15 +213,17 @@ export function App() {
         darkMode={darkMode}
         streakDays={progress.streakDays}
         totalMastered={totalMastered}
-        totalWords={indexMeta?.totalWords || 5465}
+        totalWords={(indexMeta?.totalWords || 5465) + 300}
         hasGeminiKey={Boolean(geminiKey)}
         onSelectLevel={(lvl) => {
           setLevel(lvl);
+          if (mode === 'obst_gemuese') setMode('study');
           setPosFilter('ALL');
           setHighlightedWordId(null);
         }}
         onSelectDay={(d) => {
           setDay(d);
+          if (mode === 'obst_gemuese') setMode('study');
           setPosFilter('ALL');
           setHighlightedWordId(null);
         }}
@@ -212,6 +231,11 @@ export function App() {
         onToggleDark={() => setDarkMode((p) => !p)}
         onOpenSettings={() => setSettingsOpen(true)}
         onJumpToWord={(lvl, d, wid) => {
+          if (lvl === 'OG') {
+            setMode('obst_gemuese');
+            setHighlightedWordId(wid);
+            return;
+          }
           setLevel(lvl);
           setDay(d);
           setMode('study');
@@ -222,7 +246,7 @@ export function App() {
       />
 
       <main className="mx-auto max-w-7xl px-3 py-5 sm:px-6 space-y-5">
-        {mode !== 'progress' && (
+        {mode !== 'progress' && mode !== 'obst_gemuese' && (
           <DayStrip
             level={level}
             currentDay={day}
@@ -236,7 +260,7 @@ export function App() {
           />
         )}
 
-        {loadingDay && mode !== 'progress' ? (
+        {loadingDay && mode !== 'progress' && mode !== 'obst_gemuese' ? (
           <div className="space-y-4">
             {[1, 2, 3].map((n) => (
               <div
@@ -358,6 +382,23 @@ export function App() {
               </>
             )}
 
+            {mode === 'obst_gemuese' && (
+              <ObstGemueseView
+                data={obstGemueseData}
+                loading={loadingOg}
+                darkMode={darkMode}
+                progress={progress}
+                highlightedWordId={highlightedWordId}
+                geminiKey={geminiKey}
+                onToggleMastered={handleToggleMastered}
+                onToggleReview={handleToggleReview}
+                onMarkMastered={handleMarkMastered}
+                onMarkReview={handleMarkReview}
+                onSaveNote={handleSaveNote}
+                onOpenSettings={() => setSettingsOpen(true)}
+              />
+            )}
+
             {mode === 'flashcards' && dayData && (
               <FlashcardArena
                 words={dayData.words}
@@ -388,6 +429,7 @@ export function App() {
                   setDay(d);
                   setMode('study');
                 }}
+                onJumpToObstGemuese={() => setMode('obst_gemuese')}
                 onResetProgress={() =>
                   setProgress({
                     mastered: {},

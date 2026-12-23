@@ -162,18 +162,44 @@ export const WordCard: React.FC<WordCardProps> = ({
 
               <div
                 onClick={() => setZoomed(true)}
-                className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white cursor-zoom-in"
+                className={`relative ${
+                  word.section ? 'aspect-[3/1] sm:aspect-[2/1] lg:aspect-[16/9]' : 'aspect-[4/3]'
+                } w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white cursor-zoom-in`}
               >
                 <img
                   src={word.image}
                   alt={word.word}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className={`h-full w-full ${
+                    word.section ? 'object-contain p-0.5' : 'object-cover'
+                  } transition-transform duration-300 group-hover:scale-105`}
                 />
                 <div className="absolute right-2 bottom-2 rounded-lg bg-slate-900/65 p-1.5 text-white opacity-0 transition group-hover:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5" />
                 </div>
               </div>
+              {word.category && (
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
+                  <span
+                    className={`rounded-md px-2 py-0.5 ${
+                      word.section === 'Obst'
+                        ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
+                        : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                    }`}
+                  >
+                    {word.section === 'Obst' ? '🍎 Obst' : '🥦 Gemüse'} • {word.category}
+                  </span>
+                  {word.region && (
+                    <span
+                      className={`rounded-md px-2 py-0.5 ${
+                        darkMode ? 'bg-slate-800 text-slate-300' : 'bg-slate-200/70 text-slate-600'
+                      }`}
+                    >
+                      {word.region}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Audio & Status Controls */}
