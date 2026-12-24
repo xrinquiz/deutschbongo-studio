@@ -15,6 +15,7 @@ import {
 import { VocabWord, SentenceLevel } from '../types/vocab';
 import { speakGerman } from '../utils/speech';
 import { generateLiveDialogue, AiCoachResponse } from '../utils/geminiTutor';
+import { VocabVisual } from './VocabVisual';
 
 interface WordCardProps {
   word: VocabWord;
@@ -166,10 +167,9 @@ export const WordCard: React.FC<WordCardProps> = ({
                   word.section ? 'aspect-[3/1] sm:aspect-[2/1] lg:aspect-[16/9]' : 'aspect-[4/3]'
                 } w-full overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white cursor-zoom-in`}
               >
-                <img
-                  src={word.image}
+                <VocabVisual
+                  word={word}
                   alt={word.word}
-                  loading="lazy"
                   className={`h-full w-full ${
                     word.section ? 'object-contain p-0.5' : 'object-cover'
                   } transition-transform duration-300 group-hover:scale-105`}
@@ -556,7 +556,9 @@ export const WordCard: React.FC<WordCardProps> = ({
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <img src={word.image} alt={word.word} className="w-full rounded-xl object-contain" />
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-white">
+              <VocabVisual word={word} alt={word.word} className="h-full w-full object-contain" />
+            </div>
           </div>
         </div>
       )}

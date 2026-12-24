@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { VocabWord } from '../types/vocab';
 import { speakGerman, stopSpeaking } from '../utils/speech';
+import { VocabVisual } from './VocabVisual';
 
 interface FlashcardArenaProps {
   words: VocabWord[];
@@ -468,11 +469,13 @@ export const FlashcardArena: React.FC<FlashcardArenaProps> = ({
 
                 <div className="my-4 flex w-full flex-col items-center text-center">
                   {showVisualOnFront && (
-                    <img
-                      src={currentCard.image}
-                      alt="visual hint"
-                      className="mb-4 h-32 w-44 sm:h-36 sm:w-48 rounded-2xl border border-slate-200 dark:border-slate-700 object-cover shadow-sm"
-                    />
+                    <div className="mb-4 h-32 w-44 sm:h-36 sm:w-48 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white shadow-sm">
+                      <VocabVisual
+                        word={currentCard}
+                        alt="visual hint"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
                   )}
 
                   {direction === 'DE_TO_BN' ? (
@@ -547,11 +550,13 @@ export const FlashcardArena: React.FC<FlashcardArenaProps> = ({
                     </p>
                   </div>
 
-                  <img
-                    src={currentCard.image}
-                    alt={currentCard.word}
-                    className="h-24 w-32 self-center sm:self-start shrink-0 rounded-xl border border-slate-200 dark:border-slate-700 object-cover"
-                  />
+                  <div className="h-24 w-32 self-center sm:self-start shrink-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white">
+                    <VocabVisual
+                      word={currentCard}
+                      alt={currentCard.word}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 </div>
 
                 <div className="my-4 space-y-2">

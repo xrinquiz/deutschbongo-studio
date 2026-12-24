@@ -13,6 +13,7 @@ import {
 import { VocabWord, SentenceLevel } from '../types/vocab';
 import { speakGerman, stopSpeaking } from '../utils/speech';
 import { checkStudentSentence } from '../utils/geminiTutor';
+import { VocabVisual } from './VocabVisual';
 
 interface SpeakingLabProps {
   words: VocabWord[];
@@ -278,11 +279,13 @@ export const SpeakingLab: React.FC<SpeakingLabProps> = ({
               </div>
 
               <div className="my-5 sm:my-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
-                <img
-                  src={qItem.word.image}
-                  alt="hint"
-                  className="h-36 w-full max-w-[240px] sm:h-32 sm:w-44 shrink-0 rounded-2xl border border-slate-200 dark:border-slate-700 object-cover"
-                />
+                <div className="h-36 w-full max-w-[240px] sm:h-32 sm:w-44 shrink-0 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white">
+                  <VocabVisual
+                    word={qItem.word}
+                    alt="hint"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
                 <div className="min-w-0 flex-1 text-center sm:text-left">
                   <p className="font-bn text-sm font-semibold text-emerald-500">
                     বাংলা অর্থ: {qItem.bn}
@@ -370,11 +373,13 @@ export const SpeakingLab: React.FC<SpeakingLabProps> = ({
           </p>
 
           <div className="my-6 flex flex-col items-center">
-            <img
-              src={words[shadowIdx].image}
-              alt={words[shadowIdx].word}
-              className="h-40 w-56 rounded-2xl border border-slate-200 dark:border-slate-700 object-cover shadow-sm"
-            />
+            <div className="h-40 w-56 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white shadow-sm">
+              <VocabVisual
+                word={words[shadowIdx]}
+                alt={words[shadowIdx].word}
+                className="h-full w-full object-cover"
+              />
+            </div>
             <h3 className="mt-4 text-3xl font-extrabold">{words[shadowIdx].word}</h3>
             <p className="font-bn mt-1 text-base font-bold text-emerald-500">
               {words[shadowIdx].bn}
@@ -460,7 +465,13 @@ export const SpeakingLab: React.FC<SpeakingLabProps> = ({
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
-            <img src={writeWord.image} alt={writeWord.word} className="h-20 w-28 rounded-xl object-cover" />
+            <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-white">
+              <VocabVisual
+                word={writeWord}
+                alt={writeWord.word}
+                className="h-full w-full object-cover"
+              />
+            </div>
             <div>
               <div className="text-xl font-extrabold">{writeWord.word}</div>
               <div className="font-bn text-sm font-bold text-emerald-500">

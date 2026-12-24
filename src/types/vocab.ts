@@ -1,7 +1,15 @@
 export type Level = 'A1' | 'A2' | 'B1';
-export type SearchLevel = Level | 'OG';
+export type SearchLevel = Level | 'OG' | 'EX';
 export type SentenceLevel = 'A1' | 'A2' | 'B1' | 'B2';
-export type StudyMode = 'study' | 'obst_gemuese' | 'flashcards' | 'speaking' | 'progress';
+export type StudyMode = 'study' | 'obst_gemuese' | 'extra_vocab' | 'flashcards' | 'speaking' | 'progress';
+
+export interface SpriteInfo {
+  url: string;
+  col: number;
+  row: number;
+  cols: number;
+  rows: number;
+}
 
 export interface VocabSentence {
   level: SentenceLevel;
@@ -31,6 +39,7 @@ export interface VocabWord {
   en: string;
   bn: string;
   image: string;
+  sprite?: SpriteInfo;
   sentences: VocabSentence[];
   usage: VocabUsage;
   // Optional metadata for Obst & Gemüse cards
@@ -64,6 +73,19 @@ export interface DayMeta {
   day: number;
   chapter: string;
   count: number;
+}
+
+export interface ExtraIndexMeta {
+  days: DayMeta[];
+  totalWords: number;
+}
+
+export interface ExtraDayData {
+  level: 'EX';
+  day: number;
+  chapter: string;
+  count: number;
+  words: VocabWord[];
 }
 
 export interface IndexMeta {

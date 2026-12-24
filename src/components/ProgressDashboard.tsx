@@ -1,13 +1,15 @@
 import React from 'react';
-import { CheckCircle2, RotateCcw, Flame, Award, Trash2, Apple } from 'lucide-react';
-import { IndexMeta, Level, UserProgress } from '../types/vocab';
+import { CheckCircle2, RotateCcw, Flame, Award, Trash2, Apple, BookMarked } from 'lucide-react';
+import { ExtraIndexMeta, IndexMeta, Level, UserProgress } from '../types/vocab';
 
 interface ProgressDashboardProps {
   indexMeta: IndexMeta | null;
+  extraIndex: ExtraIndexMeta | null;
   progress: UserProgress;
   darkMode: boolean;
   onJumpToDay: (level: Level, day: number) => void;
   onJumpToObstGemuese: () => void;
+  onJumpToExtraDay: (day: number) => void;
   onResetProgress: () => void;
 }
 
@@ -15,17 +17,25 @@ const LEVELS: Level[] = ['A1', 'A2', 'B1'];
 
 export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
   indexMeta,
+  extraIndex,
   progress,
   darkMode,
   onJumpToDay,
   onJumpToObstGemuese,
+  onJumpToExtraDay,
   onResetProgress,
 }) => {
   const masteredIds = Object.keys(progress.mastered).filter((k) => progress.mastered[k]);
   const reviewIds = Object.keys(progress.review).filter((k) => progress.review[k]);
-  const totalWords = (indexMeta?.totalWords || 5465) + 300;
+  const extraTotal = extraIndex?.totalWords || 3847;
+  const totalWords = (indexMeta?.totalWords || 5465) + 300 + extraTotal;
   const overallPct = Math.round((masteredIds.length / totalWords) * 100);
   const ogMastered = masteredIds.filter((id) => id.startsWith('og_')).length;
+  const exMastered = masteredIds.filter((id) => id.startsWith('ex_')).length;
+  const countForExtraDay = (day: number) => {
+    const prefix = `ex_d${String(day).padStart(2, '0')}_`;
+    return masteredIds.filter((id) => id.startsWith(prefix)).length;
+  };
 
   const countForDay = (lvl: Level, day: number) => {
     const prefix = `${lvl.toLowerCase()}_d${String(day).padStart(2, '0')}_`;
@@ -159,6 +169,54 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
           <div className="h-full bg-emerald-500" style={{ width: `${Math.round((ogMastered / 300) * 100)}%` }} />
         </div>
       </div>
+
+      {/* Extra Vocabulary 30-Day Progress Grid */}
+      {extraIndex && (
+        <div className={`rounded-2xl border p-5 ${surface}`}>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <BookMarked className="h-5 w-5 text-sky-500" />
+              <h3 className="text-lg font-extrabold">
+                এক্সট্রা ভোকাবুলারি — 30-Day Roadmap ({extraTotal} Words)
+              </h3>
+            </div>
+            <span className="text-xs font-bold text-emerald-500">
+              {exMastered} / {extraTotal} Mastered
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-10 gap-2">
+            {extraIndex.days.map((d) => {
+              const m = countForExtraDay(d.day);
+              const pct = d.count > 0 ? Math.round((m / d.count) * 100) : 0;
+              return (
+                <button
+                  key={d.day}
+                  onClick={() => onJumpToExtraDay(d.day)}
+                  title={d.chapter}
+                  className={`rounded-xl border p-2.5 text-left transition cursor-pointer ${
+                    pct === 100
+                      ? 'border-emerald-500 bg-emerald-500/15'
+                      : pct > 0
+                      ? 'border-sky-500/40 bg-sky-500/10'
+                      : darkMode
+                      ? 'border-slate-800 bg-slate-950/50 hover:border-slate-700'
+                      : 'border-slate-200 bg-slate-50 hover:border-sky-300'
+                  }`}
+                >
+                  <div className="text-xs font-extrabold">Day {String(d.day).padStart(2, '0')}</div>
+                  <div className="mt-1 text-[10px] text-slate-400">
+                    {m}/{d.count}
+                  </div>
+                  <div className="mt-1.5 h-1 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div className="h-full bg-sky-500" style={{ width: `${pct}%` }} />
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <div className="flex justify-end">
         <button
