@@ -211,6 +211,18 @@ def process_one_day(zip_name: str):
                     i += 1
                 en = en_merged
             else:
+                # Extract inline Plural: or grammar tags from lines[0] (when side-by-side on same y)
+                m_pl_inline = re.search(r"\s+Plural:\s*(.+)$", word_str)
+                if m_pl_inline:
+                    pl_val = m_pl_inline.group(1).strip()
+                    plural = "" if ("Singular only" in pl_val or pl_val == "—") else pl_val
+                    word_str = word_str[:m_pl_inline.start()].strip()
+
+                m_gr_inline = re.search(r"\s+((?:Mod\.V\.|V/|Part\.\s*II|Adj\.|Adv\.|Präp\.|Konj\.|Pron\.|Num\.).+)$", word_str)
+                if m_gr_inline:
+                    grammar = m_gr_inline.group(1).strip()
+                    word_str = word_str[:m_gr_inline.start()].strip()
+
                 while i < len(lines) and "•" not in lines[i]:
                     ln = lines[i]
                     if ln.startswith("Plural:"):
@@ -239,10 +251,10 @@ def process_one_day(zip_name: str):
                     i += 1
 
                 meaning_full = clean_bn(" ".join(meaning_parts))
-                if meaning_full.startswith("/") and plural:
-                    m_sp = re.match(r"^(/\s*die\s+\S+)\s+(.+)$", meaning_full)
+                if meaning_full.startswith("/"):
+                    m_sp = re.match(r"^(/\s*(?:die|der|das)\s+\S+)\s+(.+)$", meaning_full)
                     if m_sp:
-                        plural = f"{plural} {m_sp.group(1)}".strip()
+                        plural = f"{plural} {m_sp.group(1)}".strip() if plural else m_sp.group(1).strip()
                         meaning_full = m_sp.group(2).strip()
 
                 if "•" in meaning_full:
